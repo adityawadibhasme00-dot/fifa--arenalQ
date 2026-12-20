@@ -7,11 +7,12 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Modal, ModalContent, ModalTrigger } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { LiveAreaChart } from './live-chart';
+import { CountUp } from '@/components/effects';
 
 const statusClasses = {
   optimal: 'text-secondary border-secondary/20 bg-secondary/10',
-  warning: 'text-amber-300 border-amber-400/20 bg-amber-400/10',
-  critical: 'text-orange-300 border-orange-400/20 bg-orange-400/10'
+  warning: 'text-amber-700 border-amber-600/25 bg-amber-500/10',
+  critical: 'text-orange-700 border-orange-600/25 bg-orange-500/10'
 };
 
 export function MetricCard({ metric }: { metric: Metric }) {
@@ -28,7 +29,7 @@ export function MetricCard({ metric }: { metric: Metric }) {
               </div>
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <div className="text-3xl font-semibold text-stone-900">{metric.value}<span className="ml-1 text-sm text-stone-500">{metric.unit}</span></div>
+                  <div className="text-3xl font-semibold text-stone-900"><CountUp value={metric.value} /><span className="ml-1 text-sm text-stone-500">{metric.unit}</span></div>
                   <p className="mt-1 text-xs text-stone-500">Delta {metric.change > 0 ? '+' : ''}{metric.change}</p>
                 </div>
                 <Badge className={statusClasses[metric.status]}>{metric.status}</Badge>

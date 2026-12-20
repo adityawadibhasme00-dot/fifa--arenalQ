@@ -6,6 +6,7 @@ import { ArrowRight, Bot, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { partners } from '@/lib/mock-data';
+import { AnimatedWords, ParallaxY } from '@/components/effects';
 
 const StadiumScene = dynamic(() => import('@/components/three/stadium-scene').then((mod) => mod.StadiumScene), {
   ssr: false,
@@ -19,7 +20,7 @@ export function Hero() {
         <div className="space-y-6">
           <Badge className="border-primary/30 bg-primary/10 text-primary"><Sparkles className="mr-2 h-3.5 w-3.5" />AI Operating System for FIFA World Cup 2026</Badge>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-stone-900 md:text-6xl">
-            ArenalQ orchestrates fans, venues, mobility, safety and sustainability in one futuristic control layer.
+            <AnimatedWords text="ArenalQ orchestrates fans, venues, mobility, safety and sustainability in one futuristic control layer." />
           </h1>
           <p className="max-w-2xl text-base text-stone-600 md:text-lg">
             Built as a fully interactive full-stack experience with realtime simulation, AI copilots, 3D stadium visuals, live charts and operational workflows for every tournament persona.
@@ -36,7 +37,9 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <StadiumScene />
+        <ParallaxY amount={16}>
+          <StadiumScene />
+        </ParallaxY>
       </div>
     </div>
   );

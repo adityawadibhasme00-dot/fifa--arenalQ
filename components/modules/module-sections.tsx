@@ -14,6 +14,7 @@ import { ChatPanel } from './chat-panel';
 import { DataTable } from './data-table';
 import { SectionConfig } from '@/lib/types';
 import { useAppSettings } from '../providers/app-provider';
+import { AnimatedWords, ParallaxY, Tilt } from '@/components/effects';
 
 export function ModuleSections({ config }: { config: SectionConfig }) {
   const { metrics, actions, zones, rows, summary, lastUpdated } = useLiveSection(config.id, config.cardTitles);
@@ -63,11 +64,11 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
 
   return (
     <div className="space-y-5">
-      <section className={`relative overflow-hidden border-2 ${config.theme} bg-white p-6 hard-shadow`}>
+      <ParallaxY amount={10}><Tilt intensity={3} className={`relative overflow-hidden border-2 ${config.theme} bg-white p-6 hard-shadow`}>
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <Badge className="text-primary"><Sparkles className="mr-2 h-3.5 w-3.5" />Last sync {lastUpdated}</Badge>
-            <h2 className="text-3xl font-semibold text-stone-900 md:text-5xl">{config.title}</h2>
+            <h2 className="text-3xl font-semibold text-stone-900 md:text-5xl"><AnimatedWords text={config.title} /></h2>
             <p className="text-base text-stone-800 md:text-lg">{config.description}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -76,7 +77,7 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
             <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-stone-500">Quick actions</p><div className="mt-2 text-sm text-stone-800">{config.quickActions[0]}</div></Card>
           </div>
         </div>
-      </section>
+      </Tilt></ParallaxY>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => <MetricCard key={metric.id} metric={metric} />)}

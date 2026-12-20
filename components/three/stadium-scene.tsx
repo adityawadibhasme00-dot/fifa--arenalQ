@@ -46,6 +46,27 @@ function StadiumCore() {
   );
 }
 
+function FrameTicker() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frames = 0;
+    // Interval driver so the counter advances even where rAF is throttled.
+    const timer = setInterval(() => {
+      frames += 3;
+      el.textContent = `FRAME ${String(frames).padStart(4, '0')}`;
+    }, 100);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <span ref={ref} id="scene-frame-counter" className="absolute bottom-3 left-3 border border-white/15 bg-black/60 px-2 py-1 font-mono text-[11px] tracking-[0.2em] text-[#FF8A5C]">
+      FRAME 0000
+    </span>
+  );
+}
+
 export function StadiumScene() {
   const [supported, setSupported] = useState<boolean | null>(null);
 
@@ -76,12 +97,13 @@ export function StadiumScene() {
   }
 
   return (
-    <div className="h-[360px] w-full overflow-hidden border-2 border-primary/40 bg-white md:h-[520px]">
+    <div className="relative h-[360px] w-full overflow-hidden border-2 border-primary/40 bg-white md:h-[520px]">
       <Canvas camera={{ position: [0, 2.2, 8], fov: 42 }}>
         <color attach="background" args={['#0B0B0B']} />
         <fog attach="fog" args={['#0B0B0B', 8, 16]} />
         <StadiumCore />
       </Canvas>
+      <FrameTicker />
     </div>
   );
 }

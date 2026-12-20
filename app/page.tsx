@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Bot, HeartPulse, MapPinned, ShieldCheck, Sparkles, Trees, Users } from 'lucide-react';
 import { Hero } from '@/components/home/hero';
+import { Tilt } from '@/components/effects';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -82,11 +83,13 @@ export default function HomePage() {
         {featureGrid.map((feature) => {
           const Icon = feature.icon;
           return (
-            <Card key={feature.title} className="group p-6 transition hover:-translate-y-1 hover:border-primary/20 hover:bg-white/[0.07]">
-              <div className="mb-4 grid h-12 w-12 place-items-center bg-primary/10 text-primary"><Icon className="h-5 w-5" /></div>
-              <h3 className="text-xl font-semibold text-stone-900">{feature.title}</h3>
-              <p className="mt-2 text-sm text-stone-600">{feature.text}</p>
-            </Card>
+            <Tilt key={feature.title} intensity={6} className="h-full">
+              <Card className="group p-6 h-full transition hover:border-primary/20">
+                <div className="mb-4 grid h-12 w-12 place-items-center bg-primary/10 text-primary"><Icon className="h-5 w-5" /></div>
+                <h3 className="text-xl font-semibold text-stone-900">{feature.title}</h3>
+                <p className="mt-2 text-sm text-stone-600">{feature.text}</p>
+              </Card>
+            </Tilt>
           );
         })}
       </section>
