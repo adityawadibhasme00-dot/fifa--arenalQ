@@ -44,22 +44,22 @@ export function ChatPanel({ context }: { context: string }) {
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center bg-primary/15 text-primary"><Bot className="h-5 w-5" /></div>
           <div>
-            <p className="font-medium text-white">Gemini-style AI Assistant</p>
-            <p className="text-sm text-stone-400">Simulated multimodal responses with operational context</p>
+            <p className="font-medium text-stone-900">Gemini-style AI Assistant</p>
+            <p className="text-sm text-stone-500">Simulated multimodal responses with operational context</p>
           </div>
         </div>
         <Button variant="secondary" size="sm"><Mic className="mr-2 h-4 w-4" />Voice</Button>
       </div>
-      <div className="mb-4 max-h-[360px] space-y-3 overflow-y-auto border border-white/10 bg-stone-950/50 p-4">
+      <div className="mb-4 max-h-[360px] space-y-3 overflow-y-auto border border-black/10 bg-[#F2EDE3]/50 p-4">
         {messages.map((message, index) => (
-          <div key={`${message.role}-${index}`} className={`max-w-[88%] px-4 py-3 text-sm ${message.role === 'assistant' ? 'bg-white/5 text-stone-200' : 'ml-auto bg-primary text-stone-950'}`}>
+          <div key={`${message.role}-${index}`} className={`max-w-[88%] px-4 py-3 text-sm ${message.role === 'assistant' ? 'bg-black/5 text-stone-800' : 'ml-auto bg-primary text-stone-950'}`}>
             {message.content}
           </div>
         ))}
-        {loading && <div className="w-fit bg-white/5 px-4 py-3 text-sm text-stone-300">Analyzing live event state...</div>}
+        {loading && <div className="w-fit bg-black/5 px-4 py-3 text-sm text-stone-600">Analyzing live event state...</div>}
       </div>
       <div className="mb-3 flex flex-wrap gap-2">
-        {quickPrompts.map((prompt) => <button key={prompt} onClick={() => submit(prompt)} className=" border border-white/10 bg-white/5 px-3 py-2 text-xs text-stone-300 transition hover:bg-white/10">{prompt}</button>)}
+        {quickPrompts.map((prompt) => <button key={prompt} onClick={() => submit(prompt)} className=" border border-black/10 bg-black/5 px-3 py-2 text-xs text-stone-600 transition hover:bg-white">{prompt}</button>)}
       </div>
       <form onSubmit={handleSubmit} className="flex gap-3">
         <Input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask the operating system anything..." />

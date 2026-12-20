@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, OrbitControls, Sparkles } from '@react-three/drei';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 function StadiumCore() {
@@ -47,8 +47,36 @@ function StadiumCore() {
 }
 
 export function StadiumScene() {
+  const [supported, setSupported] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      const test = document.createElement('canvas');
+      setSupported(Boolean(test.getContext('webgl2') || test.getContext('webgl')));
+    } catch {
+      setSupported(false);
+    }
+  }, []);
+
+  if (supported === false) {
+    return (
+      <div className="flex h-[360px] w-full flex-col items-center justify-center gap-4 border-2 border-primary/40 bg-white p-8 text-center md:h-[520px]" role="img" aria-label="3D stadium preview unavailable because WebGL is not supported in this browser">
+        <div className="grid h-16 w-16 place-items-center bg-primary font-mono text-2xl font-bold text-black">AQ</div>
+        <p className="max-w-sm text-sm text-stone-600">
+          3D stadium preview needs WebGL, which this browser could not provide.
+          All live charts, modules and data below still work normally.
+        </p>
+        <div className="flex items-end gap-2" aria-hidden="true">
+          {[42, 66, 54, 82, 96].map((h, i) => (
+            <span key={i} className="block w-8" style={{ height: `${h}px`, backgroundColor: i % 2 ? '#EAAA00' : '#FF4D00' }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="h-[360px] w-full overflow-hidden border-2 border-primary/40 bg-stone-900 md:h-[520px]">
+    <div className="h-[360px] w-full overflow-hidden border-2 border-primary/40 bg-white md:h-[520px]">
       <Canvas camera={{ position: [0, 2.2, 8], fov: 42 }}>
         <color attach="background" args={['#0B0B0B']} />
         <fog attach="fog" args={['#0B0B0B', 8, 16]} />

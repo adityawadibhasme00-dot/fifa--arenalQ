@@ -18,14 +18,14 @@ import { MapZone, TrendPoint } from '@/lib/types';
 /* Sharp graph system: straight segments (type="linear"), square points,
    square tooltips/legends, solid orange/amber series. No soft area fills. */
 const PRIMARY = '#ff4d00';
-const SECONDARY = '#eaaa00';
-const GRID = '#2a251f';
-const AXIS = '#a79c8a';
+const SECONDARY = '#9A6B00';
+const GRID = '#E7DFCE';
+const AXIS = '#6B6459';
 const TOOLTIP_STYLE = {
-  background: '#141210',
+  background: '#FFFFFF',
   border: '1px solid #ff4d00',
   borderRadius: 0,
-  color: '#f2ede3',
+  color: '#141210',
   fontFamily: "'JetBrains Mono', monospace",
   fontSize: 12,
 } as const;
@@ -53,10 +53,10 @@ export function LiveAreaChart({ data }: { data: TrendPoint[] }) {
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
           <CartesianGrid stroke={GRID} vertical={false} />
-          <XAxis dataKey="time" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#3a352e' }} />
+          <XAxis dataKey="time" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#C9C0AE' }} />
           <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} />
           <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,77,0,0.08)' }} />
-          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#e8e0d0' }}>{value}</span>} />
+          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#44403C' }}>{value}</span>} />
           <Line type="linear" name="Primary signal" dataKey="value" stroke={PRIMARY} strokeWidth={2.5} dot={<SquareDot />} />
           <Line type="linear" name="Secondary signal" dataKey="secondary" stroke={SECONDARY} strokeWidth={2} strokeDasharray="6 4" dot={<SquareDot />} />
         </LineChart>
@@ -71,10 +71,10 @@ export function ComparisonChart({ data }: { data: TrendPoint[] }) {
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
           <CartesianGrid stroke={GRID} vertical={false} />
-          <XAxis dataKey="time" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#3a352e' }} />
+          <XAxis dataKey="time" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#C9C0AE' }} />
           <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} />
           <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,77,0,0.08)' }} />
-          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#e8e0d0' }}>{value}</span>} />
+          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#44403C' }}>{value}</span>} />
           <Line type="linear" name="Primary signal" dataKey="value" stroke={PRIMARY} strokeWidth={2.5} dot={<SquareDot />} />
           <Line type="linear" name="Secondary signal" dataKey="secondary" stroke={SECONDARY} strokeWidth={2} strokeDasharray="6 4" dot={<SquareDot />} />
         </LineChart>
@@ -97,7 +97,7 @@ export function ZoneLoadChart({ zones }: { zones: MapZone[] }) {
             stroke={AXIS}
             fontSize={11}
             tickLine={false}
-            axisLine={{ stroke: '#3a352e' }}
+            axisLine={{ stroke: '#C9C0AE' }}
             interval={0}
             angle={-18}
             textAnchor="end"
@@ -105,7 +105,7 @@ export function ZoneLoadChart({ zones }: { zones: MapZone[] }) {
           />
           <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} domain={[0, 100]} />
           <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
-          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#e8e0d0' }}>{value}</span>} />
+          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#44403C' }}>{value}</span>} />
           <Bar name="Occupancy %" dataKey="occupancy" radius={[0, 0, 0, 0]} barSize={34}>
             {data.map((d) => (
               <Cell key={d.name} fill={fillFor(d.occupancy)} />
