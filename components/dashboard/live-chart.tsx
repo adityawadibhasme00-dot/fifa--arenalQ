@@ -1,25 +1,65 @@
 'use client';
 
-import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { TrendPoint } from '@/lib/types';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { MapZone, TrendPoint } from '@/lib/types';
+
+/* Sharp graph system: straight segments (type="linear"), square points,
+   square tooltips/legends, solid orange/amber series. No soft area fills. */
+const PRIMARY = '#ff4d00';
+const SECONDARY = '#eaaa00';
+const GRID = '#2a251f';
+const AXIS = '#a79c8a';
+const TOOLTIP_STYLE = {
+  background: '#141210',
+  border: '1px solid #ff4d00',
+  borderRadius: 0,
+  color: '#f2ede3',
+  fontFamily: "'JetBrains Mono', monospace",
+  fontSize: 12,
+} as const;
+
+function SquareDot(props: any) {
+  const { cx, cy, index, dataKey } = props;
+  const color = dataKey === 'secondary' ? SECONDARY : PRIMARY;
+  return (
+    <rect
+      key={index}
+      x={cx - 4}
+      y={cy - 4}
+      width={8}
+      height={8}
+      fill={color}
+      stroke="#0b0b0b"
+      strokeWidth={1}
+    />
+  );
+}
 
 export function LiveAreaChart({ data }: { data: TrendPoint[] }) {
   return (
-    <div className="h-48 w-full">
+    <div className="h-48 w-full" role="img" aria-label={`Realtime trend graph: ${data.map((d) => d.value).join(', ')}`}>
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data}>
-          <defs>
-            <linearGradient id="primaryFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#67e8f9" stopOpacity={0.6} />
-              <stop offset="100%" stopColor="#67e8f9" stopOpacity={0} />
-            </linearGradient>
-          </defs>
-          <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
-          <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-          <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-          <Tooltip contentStyle={{ background: '#020617', border: '1px solid rgba(255,255,255,.1)', borderRadius: 16 }} />
-          <Area type="monotone" dataKey="value" stroke="#67e8f9" strokeWidth={2.4} fill="url(#primaryFill)" />
-        </AreaChart>
+        <LineChart data={data}>
+          <CartesianGrid stroke={GRID} vertical={false} />
+          <XAxis dataKey="time" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#3a352e' }} />
+          <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} />
+          <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,77,0,0.08)' }} />
+          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#e8e0d0' }}>{value}</span>} />
+          <Line type="linear" name="Primary signal" dataKey="value" stroke={PRIMARY} strokeWidth={2.5} dot={<SquareDot />} />
+          <Line type="linear" name="Secondary signal" dataKey="secondary" stroke={SECONDARY} strokeWidth={2} strokeDasharray="6 4" dot={<SquareDot />} />
+        </LineChart>
       </ResponsiveContainer>
     </div>
   );
@@ -27,16 +67,52 @@ export function LiveAreaChart({ data }: { data: TrendPoint[] }) {
 
 export function ComparisonChart({ data }: { data: TrendPoint[] }) {
   return (
-    <div className="h-56 w-full">
+    <div className="h-56 w-full" role="img" aria-label={`Comparison graph: ${data.map((d) => d.value).join(', ')}`}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
-          <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
-          <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-          <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-          <Tooltip contentStyle={{ background: '#020617', border: '1px solid rgba(255,255,255,.1)', borderRadius: 16 }} />
-          <Line type="monotone" dataKey="value" stroke="#67e8f9" strokeWidth={2.4} dot={false} />
-          <Line type="monotone" dataKey="secondary" stroke="#8b5cf6" strokeWidth={2.4} dot={false} />
+          <CartesianGrid stroke={GRID} vertical={false} />
+          <XAxis dataKey="time" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#3a352e' }} />
+          <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} />
+          <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,77,0,0.08)' }} />
+          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#e8e0d0' }}>{value}</span>} />
+          <Line type="linear" name="Primary signal" dataKey="value" stroke={PRIMARY} strokeWidth={2.5} dot={<SquareDot />} />
+          <Line type="linear" name="Secondary signal" dataKey="secondary" stroke={SECONDARY} strokeWidth={2} strokeDasharray="6 4" dot={<SquareDot />} />
         </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+/** Occupancy + queue pressure per stadium zone. Square bars, radius 0. */
+export function ZoneLoadChart({ zones }: { zones: MapZone[] }) {
+  const data = zones.map((z) => ({ name: z.label, occupancy: z.occupancy, queue: z.queue }));
+  const fillFor = (v: number) => (v >= 85 ? '#c1272d' : v >= 60 ? PRIMARY : SECONDARY);
+  return (
+    <div className="h-64 w-full" role="img" aria-label={`Zone load graph: ${data.map((d) => `${d.name} ${d.occupancy}%`).join(', ')}`}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
+          <CartesianGrid stroke={GRID} vertical={false} />
+          <XAxis
+            dataKey="name"
+            stroke={AXIS}
+            fontSize={11}
+            tickLine={false}
+            axisLine={{ stroke: '#3a352e' }}
+            interval={0}
+            angle={-18}
+            textAnchor="end"
+            height={52}
+          />
+          <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} domain={[0, 100]} />
+          <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
+          <Legend iconType="square" formatter={(value: string) => <span style={{ color: '#e8e0d0' }}>{value}</span>} />
+          <Bar name="Occupancy %" dataKey="occupancy" radius={[0, 0, 0, 0]} barSize={34}>
+            {data.map((d) => (
+              <Cell key={d.name} fill={fillFor(d.occupancy)} />
+            ))}
+          </Bar>
+          <Bar name="Queue (min)" dataKey="queue" fill="#e8e0d0" radius={[0, 0, 0, 0]} barSize={34} />
+        </BarChart>
       </ResponsiveContainer>
     </div>
   );

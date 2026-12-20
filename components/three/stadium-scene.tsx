@@ -20,27 +20,27 @@ function StadiumCore() {
   return (
     <group>
       <ambientLight intensity={1.4} />
-      <pointLight position={[5, 5, 5]} intensity={80} color="#6ee7ff" />
-      <pointLight position={[-4, 3, 2]} intensity={50} color="#8b5cf6" />
+      <pointLight position={[5, 5, 5]} intensity={80} color="#FF7038" />
+      <pointLight position={[-4, 3, 2]} intensity={50} color="#EAAA00" />
       <Float speed={2.4} rotationIntensity={0.3} floatIntensity={1.2}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[4.2, 4.9, 0.9, 64, 1, true]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.15} emissive="#06131f" emissiveIntensity={0.6} />
+          <meshStandardMaterial color="#141210" metalness={0.8} roughness={0.15} emissive="#3D1100" emissiveIntensity={0.6} />
         </mesh>
         <mesh position={[0, -0.3, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[3.2, 48]} />
-          <meshStandardMaterial color="#16a34a" emissive="#14532d" emissiveIntensity={0.8} />
+          <meshStandardMaterial color="#8A7F6E" emissive="#141210" emissiveIntensity={0.8} />
         </mesh>
         <mesh ref={ring} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[4.6, 0.09, 24, 100]} />
-          <meshStandardMaterial color="#6ee7ff" emissive="#67e8f9" emissiveIntensity={2.4} />
+          <meshStandardMaterial color="#FF7038" emissive="#FF7038" emissiveIntensity={2.4} />
         </mesh>
         <mesh ref={ball} position={[0, 1.5, 0]}>
           <sphereGeometry args={[0.34, 32, 32]} />
-          <meshStandardMaterial color="white" emissive="#dbeafe" emissiveIntensity={0.5} />
+          <meshStandardMaterial color="white" emissive="#FFE4D1" emissiveIntensity={0.5} />
         </mesh>
       </Float>
-      <Sparkles count={100} scale={[10, 4, 10]} size={2.6} speed={0.6} color="#67e8f9" />
+      <Sparkles count={100} scale={[10, 4, 10]} size={2.6} speed={0.6} color="#FF7038" />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.65} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.1} />
     </group>
   );
@@ -48,10 +48,10 @@ function StadiumCore() {
 
 export function StadiumScene() {
   return (
-    <div className="h-[360px] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-cyan-500/10 via-slate-900 to-violet-500/10 shadow-glow md:h-[520px]">
+    <div className="h-[360px] w-full overflow-hidden border-2 border-primary/40 bg-stone-900 md:h-[520px]">
       <Canvas camera={{ position: [0, 2.2, 8], fov: 42 }}>
-        <color attach="background" args={['#050816']} />
-        <fog attach="fog" args={['#050816', 8, 16]} />
+        <color attach="background" args={['#0B0B0B']} />
+        <fog attach="fog" args={['#0B0B0B', 8, 16]} />
         <StadiumCore />
       </Canvas>
     </div>

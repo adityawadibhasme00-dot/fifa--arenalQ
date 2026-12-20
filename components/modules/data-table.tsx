@@ -9,8 +9,8 @@ export function DataTable({ title, rows }: { title: string; rows: TableRow[] }) 
         <h3 className="text-lg font-semibold text-white">{title}</h3>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm text-slate-300">
-          <thead className="bg-white/5 text-slate-400">
+        <table className="min-w-full text-left text-sm text-stone-300">
+          <thead className="bg-white/5 text-stone-400">
             <tr>{headers.map((header) => <th key={header} className="px-5 py-3 font-medium capitalize">{header}</th>)}</tr>
           </thead>
           <tbody>

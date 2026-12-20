@@ -3,16 +3,22 @@
 import { useEffect, useMemo, useState } from 'react';
 import { buildActionFeed, buildMetric, buildTable, buildZones } from '@/lib/mock-data';
 import { ActionItem, MapZone, Metric, TableRow } from '@/lib/types';
-import { clamp } from '@/lib/utils';
+import { clamp, seededRandom } from '@/lib/utils';
 
 export function useLiveSection(sectionId: string, cardTitles: string[]) {
-  const [metrics, setMetrics] = useState<Metric[]>(() => cardTitles.map(buildMetric));
+  // Deterministic seeds: server render and client hydration produce identical
+  // initial data (no React #418 text mismatch). Live randomness starts in the
+  // effect below, after mount.
+  const [metrics, setMetrics] = useState<Metric[]>(() =>
+    cardTitles.map((title, index) => buildMetric(title, index, seededRandom(`${sectionId}:${title}`)))
+  );
   const [actions, setActions] = useState<ActionItem[]>(() => buildActionFeed(sectionId));
-  const [zones, setZones] = useState<MapZone[]>(() => buildZones());
+  const [zones, setZones] = useState<MapZone[]>(() => buildZones(seededRandom(`${sectionId}:zones`)));
   const [rows, setRows] = useState<TableRow[]>(() => buildTable(sectionId));
-  const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleTimeString());
+  const [lastUpdated, setLastUpdated] = useState('LIVE');
 
   useEffect(() => {
+    setLastUpdated(new Date().toLocaleTimeString());
     const timer = setInterval(() => {
       setMetrics((current) =>
         current.map((metric, index) => {

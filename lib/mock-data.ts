@@ -23,7 +23,7 @@ export const sections: SectionConfig[] = [
     title: 'Mission Control Dashboard',
     tagline: 'Realtime awareness across crowd, mobility, safety and sustainability.',
     description: 'Unified operational intelligence with continuously updating cards, AI alerts, and decision support.',
-    theme: 'from-cyan-500/20 via-slate-900 to-violet-500/20',
+    theme: 'border-primary',
     cardTitles: ['Crowd Density', 'Parking Load', 'Traffic Index', 'Transport On-Time', 'Weather', 'Security Alerts', 'Medical Alerts', 'Carbon Score', 'Water Usage', 'Electricity Usage', 'Live Match'],
     panelType: 'dashboard',
     quickActions: ['Open command brief', 'Dispatch alert', 'Lock gate route'],
@@ -35,7 +35,7 @@ export const sections: SectionConfig[] = [
     title: 'Crowd Management',
     tagline: 'Heatmaps, queue forecasting and evacuation-ready routing.',
     description: 'Monitor stands, gates and concourses with simulation-driven congestion insights.',
-    theme: 'from-fuchsia-500/20 via-slate-900 to-cyan-500/20',
+    theme: 'border-primary',
     cardTitles: ['Gate A Queue', 'North Stand Load', 'South Concourse Flow', 'Congestion Risk'],
     panelType: 'crowd',
     quickActions: ['Predict congestion', 'Broadcast reroute', 'Open emergency lanes'],
@@ -47,7 +47,7 @@ export const sections: SectionConfig[] = [
     title: 'AI Navigation',
     tagline: 'Find seats, washrooms, restaurants and fastest exits instantly.',
     description: 'Indoor routing with route alternatives, voice-ready prompts and smart accessibility aware paths.',
-    theme: 'from-emerald-500/20 via-slate-900 to-sky-500/20',
+    theme: 'border-primary',
     cardTitles: ['Seat Finder', 'Nearest Washroom', 'Food Court ETA', 'Fastest Exit'],
     panelType: 'navigation',
     quickActions: ['Find seat 114-C-08', 'Locate quiet route', 'Start voice guidance'],
@@ -59,7 +59,7 @@ export const sections: SectionConfig[] = [
     title: 'Smart Parking',
     tagline: 'Live occupancy, EV support and intelligent exit planning.',
     description: 'Plan parking allocations, reserve spots and anticipate post-match egress pressure.',
-    theme: 'from-orange-500/20 via-slate-900 to-cyan-500/20',
+    theme: 'border-danger',
     cardTitles: ['Total Occupancy', 'EV Charging', 'VIP Availability', 'Exit Delay'],
     panelType: 'parking',
     quickActions: ['Reserve closest slot', 'Forecast exit traffic', 'Show walking time'],
@@ -71,7 +71,7 @@ export const sections: SectionConfig[] = [
     title: 'Transport Grid',
     tagline: 'Metro, bus, taxi and walking routes orchestrated by AI.',
     description: 'Optimize arrival and departure plans with travel time predictions across every mode.',
-    theme: 'from-blue-500/20 via-slate-900 to-emerald-500/20',
+    theme: 'border-primary',
     cardTitles: ['Metro Capacity', 'Bus Flow', 'Ride Share Wait', 'Traffic Prediction'],
     panelType: 'transport',
     quickActions: ['Optimize route', 'Compare modes', 'Push departure advisory'],
@@ -83,7 +83,7 @@ export const sections: SectionConfig[] = [
     title: 'Security Command',
     tagline: 'Incident detection, restricted zones and AI threat summaries.',
     description: 'Consolidate suspicious activity, lost-child reports and escalation workflows in one secure interface.',
-    theme: 'from-red-500/20 via-slate-900 to-orange-500/20',
+    theme: 'border-danger',
     cardTitles: ['Active Incidents', 'Restricted Zones', 'Threat Index', 'Lost Child Status'],
     panelType: 'security',
     quickActions: ['Report incident', 'Ping nearest unit', 'Generate threat summary'],
@@ -95,7 +95,7 @@ export const sections: SectionConfig[] = [
     title: 'Medical Response',
     tagline: 'Fast access to teams, AEDs and first aid assistance.',
     description: 'Coordinate medical teams, handle assistance requests and issue AI-guided first aid advice.',
-    theme: 'from-rose-500/20 via-slate-900 to-emerald-500/20',
+    theme: 'border-danger',
     cardTitles: ['Nearest Team', 'AED Network', 'Pending Requests', 'Incident Severity'],
     panelType: 'medical',
     quickActions: ['Find nearest medic', 'Open hotline', 'First aid assistant'],
@@ -107,7 +107,7 @@ export const sections: SectionConfig[] = [
     title: 'Accessibility Hub',
     tagline: 'Inclusive routes, audio guidance and multilingual support.',
     description: 'Offer wheelchair-friendly routing, high-contrast mode, live translation and voice command support.',
-    theme: 'from-violet-500/20 via-slate-900 to-sky-500/20',
+    theme: 'border-primary',
     cardTitles: ['Wheelchair Routes', 'Audio Guides', 'Translation Sessions', 'Assist Requests'],
     panelType: 'accessibility',
     quickActions: ['Enable high contrast', 'Translate signage', 'Play audio navigation'],
@@ -119,7 +119,7 @@ export const sections: SectionConfig[] = [
     title: 'Volunteer Portal',
     tagline: 'Tasks, chat, QR check-in and leaderboard motivation.',
     description: 'Keep volunteer squads aligned with live duties, status tracking and instant announcements.',
-    theme: 'from-teal-500/20 via-slate-900 to-indigo-500/20',
+    theme: 'border-primary',
     cardTitles: ['Assigned Tasks', 'Live Check-ins', 'Response SLA', 'Ranking Score'],
     panelType: 'volunteers',
     quickActions: ['Complete task', 'Open squad chat', 'Generate QR pass'],
@@ -131,7 +131,7 @@ export const sections: SectionConfig[] = [
     title: 'Fan Assistant',
     tagline: 'Gemini-style help for match info, food, seats and lost & found.',
     description: 'Multimodal fan support experience with chat, quick answers and actionable stadium guidance.',
-    theme: 'from-cyan-500/20 via-slate-900 to-indigo-500/20',
+    theme: 'border-primary',
     cardTitles: ['Match Info', 'Seat Help', 'Food Picks', 'Lost & Found'],
     panelType: 'assistant',
     quickActions: ['Ask match rules', 'Suggest food nearby', 'Open voice assistant'],
@@ -143,10 +143,10 @@ export const sections: SectionConfig[] = [
     title: 'Sustainability Intelligence',
     tagline: 'Track carbon, energy, solar, water and waste in real time.',
     description: 'Drive greener tournament operations with live environmental metrics and AI recommendations.',
-    theme: 'from-lime-500/20 via-slate-900 to-cyan-500/20',
+    theme: 'border-primary',
     cardTitles: ['Carbon Emissions', 'Energy Usage', 'Solar Output', 'Waste Recovery'],
     panelType: 'sustainability',
-    quickActions: ['Reduce peak load', 'Balance water usage', 'Issue green alert'],
+    quickActions: ['Reduce peak load', 'Balance water usage', 'Issue sustainability alert'],
     infoBullets: ['Environmental dashboards', 'AI sustainability actions', 'Cross-stadium benchmarking'],
     icon: Trees
   },
@@ -155,7 +155,7 @@ export const sections: SectionConfig[] = [
     title: 'Analytics Center',
     tagline: 'Operational charts, growth forecasting and export flows.',
     description: 'Explore revenue, crowd growth, parking utilization and incident trends with dynamic visualizations.',
-    theme: 'from-blue-500/20 via-slate-900 to-fuchsia-500/20',
+    theme: 'border-primary',
     cardTitles: ['Revenue', 'Crowd Growth', 'Energy', 'Incidents'],
     panelType: 'analytics',
     quickActions: ['Export PDF', 'Export CSV', 'Share board'],
@@ -167,7 +167,7 @@ export const sections: SectionConfig[] = [
     title: 'Settings',
     tagline: 'Theme, privacy, notifications and personalization controls.',
     description: 'Tune platform behavior, language, accessibility and alert preferences.',
-    theme: 'from-slate-400/20 via-slate-900 to-cyan-500/20',
+    theme: 'border-primary',
     cardTitles: ['Theme', 'Notifications', 'Language', 'Privacy'],
     panelType: 'settings',
     quickActions: ['Save preferences', 'Toggle dark mode', 'Adjust alerts'],
@@ -179,7 +179,7 @@ export const sections: SectionConfig[] = [
     title: 'Admin Panel',
     tagline: 'Manage users, volunteers, stadiums, matches and AI systems.',
     description: 'Operational administration for the tournament’s digital command surface.',
-    theme: 'from-amber-500/20 via-slate-900 to-red-500/20',
+    theme: 'border-danger',
     cardTitles: ['Users', 'Volunteers', 'Matches', 'AI Logs'],
     panelType: 'admin',
     quickActions: ['Create alert', 'Update stadium', 'Suspend user'],
@@ -191,7 +191,7 @@ export const sections: SectionConfig[] = [
     title: 'Profile',
     tagline: 'Identity, trust level, preferences and mission role.',
     description: 'Review the operator profile, update personal details and see session readiness.',
-    theme: 'from-cyan-500/20 via-slate-900 to-violet-500/20',
+    theme: 'border-primary',
     cardTitles: ['Profile Score', 'Region', 'Language', 'Readiness'],
     panelType: 'profile',
     quickActions: ['Update identity', 'Sync language', 'Review access'],
@@ -202,8 +202,8 @@ export const sections: SectionConfig[] = [
 
 export const sectionMap = Object.fromEntries(sections.map((section) => [section.id, section]));
 
-export function buildMetric(title: string, index: number): Metric {
-  const numericValue = Math.round(randomBetween(35, 98) * 10) / 10;
+export function buildMetric(title: string, index: number, rng: () => number = Math.random): Metric {
+  const numericValue = Math.round(randomBetween(35, 98, rng) * 10) / 10;
   const labels = ['optimal', 'warning', 'critical'] as const;
   return {
     id: `${title.toLowerCase().replace(/\s+/g, '-')}-${index}`,
@@ -211,13 +211,13 @@ export function buildMetric(title: string, index: number): Metric {
     value: numericValue > 90 ? `${numericValue.toFixed(1)}` : `${Math.round(numericValue)}`,
     numericValue,
     unit: index % 3 === 0 ? '%' : index % 3 === 1 ? 'min' : 'pts',
-    change: Math.round(randomBetween(-8, 14) * 10) / 10,
+    change: Math.round(randomBetween(-8, 14, rng) * 10) / 10,
     status: labels[index % labels.length],
     description: `${title} is synchronized with the live event simulation and AI operational layer.`,
     history: Array.from({ length: 8 }).map((_, i) => ({
       time: `${12 + i}:00`,
-      value: Math.round(randomBetween(20, 100)),
-      secondary: Math.round(randomBetween(10, 90))
+      value: Math.round(randomBetween(20, 100, rng)),
+      secondary: Math.round(randomBetween(10, 90, rng))
     }))
   };
 }
@@ -232,12 +232,12 @@ export function buildActionFeed(sectionId: string): ActionItem[] {
   }));
 }
 
-export function buildZones(): MapZone[] {
+export function buildZones(rng: () => number = Math.random): MapZone[] {
   return ['North Gate', 'South Gate', 'East Concourse', 'West Stand', 'VIP Tunnel', 'Medical Bay'].map((label, index) => ({
     id: `${label}-${index}`,
     label,
-    occupancy: Math.round(randomBetween(30, 98)),
-    queue: Math.round(randomBetween(2, 28)),
+    occupancy: Math.round(randomBetween(30, 98, rng)),
+    queue: Math.round(randomBetween(2, 28, rng)),
     status: index % 3 === 0 ? 'busy' : index % 5 === 0 ? 'restricted' : 'open'
   }));
 }

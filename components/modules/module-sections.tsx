@@ -3,7 +3,7 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { Accessibility, Ambulance, ArrowRight, Bot, Bus, CarTaxiFront, Check, Languages, MapPinned, ScanLine, Shield, Sparkles, TreePine, UserCheck, Volume2 } from 'lucide-react';
 import { useLiveSection } from '@/hooks/use-live-data';
-import { ComparisonChart, LiveAreaChart } from '@/components/dashboard/live-chart';
+import { ComparisonChart, LiveAreaChart, ZoneLoadChart } from '@/components/dashboard/live-chart';
 import { MetricCard } from '@/components/dashboard/metric-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -30,7 +30,7 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
       config.panelType === 'navigation'
         ? `Fastest route to ${query} is via North Concourse → Lift C → Section 114. Accessibility score 98/100.`
         : config.panelType === 'parking'
-          ? `Reserved slot P-${Math.ceil(Math.random() * 40)} near Zone Blue. Estimated walk time ${6 + Math.floor(Math.random() * 5)} minutes.`
+          ? `Reserved slot P-${Math.ceil(Math.random() * 40)} near Zone B. Estimated walk time ${6 + Math.floor(Math.random() * 5)} minutes.`
           : config.panelType === 'transport'
             ? `Best departure mix: Metro + 4 minute walk. Crowd pressure is ${summary.critical > 1 ? 'high' : 'moderate'} so staggered exit recommended.`
             : config.panelType === 'security'
@@ -56,25 +56,24 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
   function exportPdf() {
     const win = window.open('', '_blank');
     if (!win) return;
-    win.document.write(`<html><head><title>ArenalQ ${config.title}</title><style>body{font-family:Inter,Arial;padding:40px;background:#0f172a;color:#fff}table{width:100%;border-collapse:collapse}td,th{padding:10px;border:1px solid #334155}</style></head><body><h1>${config.title}</h1><p>${config.description}</p><table><tr><th>Metric</th><th>Value</th><th>Status</th></tr>${metrics.map((metric) => `<tr><td>${metric.title}</td><td>${metric.value}${metric.unit}</td><td>${metric.status}</td></tr>`).join('')}</table></body></html>`);
+    win.document.write(`<html><head><title>ArenalQ ${config.title}</title><style>body{font-family:Inter,Arial;padding:40px;background:#141210;color:#fff}table{width:100%;border-collapse:collapse}td,th{padding:10px;border:1px solid #44403C}</style></head><body><h1>${config.title}</h1><p>${config.description}</p><table><tr><th>Metric</th><th>Value</th><th>Status</th></tr>${metrics.map((metric) => `<tr><td>${metric.title}</td><td>${metric.value}${metric.unit}</td><td>${metric.status}</td></tr>`).join('')}</table></body></html>`);
     win.document.close();
     win.print();
   }
 
   return (
     <div className="space-y-5">
-      <section className={`relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br ${config.theme} p-6 shadow-glow`}>
-        <div className="absolute inset-0 bg-aurora opacity-70" />
+      <section className={`relative overflow-hidden border-2 ${config.theme} bg-[#141210] p-6 hard-shadow`}>
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <Badge className="text-cyan-200"><Sparkles className="mr-2 h-3.5 w-3.5" />Last sync {lastUpdated}</Badge>
+            <Badge className="text-primary"><Sparkles className="mr-2 h-3.5 w-3.5" />Last sync {lastUpdated}</Badge>
             <h2 className="text-3xl font-semibold text-white md:text-5xl">{config.title}</h2>
-            <p className="text-base text-slate-200 md:text-lg">{config.description}</p>
+            <p className="text-base text-stone-200 md:text-lg">{config.description}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-slate-400">Live average</p><div className="mt-2 text-3xl font-semibold text-white">{summary.avg}</div></Card>
-            <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-slate-400">Critical states</p><div className="mt-2 text-3xl font-semibold text-white">{summary.critical}</div></Card>
-            <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-slate-400">Quick actions</p><div className="mt-2 text-sm text-slate-200">{config.quickActions[0]}</div></Card>
+            <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-stone-400">Live average</p><div className="mt-2 text-3xl font-semibold text-white">{summary.avg}</div></Card>
+            <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-stone-400">Critical states</p><div className="mt-2 text-3xl font-semibold text-white">{summary.critical}</div></Card>
+            <Card className="p-4"><p className="text-xs uppercase tracking-[0.2em] text-stone-400">Quick actions</p><div className="mt-2 text-sm text-stone-200">{config.quickActions[0]}</div></Card>
           </div>
         </div>
       </section>
@@ -88,7 +87,7 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold text-white">Realtime trend engine</h3>
-              <p className="text-sm text-slate-400">Graphs update every few seconds from the live simulation layer.</p>
+              <p className="text-sm text-stone-400">Graphs update every few seconds from the live simulation layer.</p>
             </div>
             <div className="flex gap-2">
               {config.id === 'analytics' && <Button variant="secondary" onClick={exportPdf}>Export PDF</Button>}
@@ -101,19 +100,19 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold text-white">AI action feed</h3>
-              <p className="text-sm text-slate-400">Priority recommendations generated from current operating state.</p>
+              <p className="text-sm text-stone-400">Priority recommendations generated from current operating state.</p>
             </div>
             <Badge>{summary.critical} priority</Badge>
           </div>
           <div className="space-y-3">
             {actions.map((action) => (
-              <div key={action.id} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div key={action.id} className=" border border-white/10 bg-white/5 p-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <p className="font-medium text-white">{action.title}</p>
-                  <Badge className={action.severity === 'high' ? 'text-orange-200' : action.severity === 'medium' ? 'text-amber-200' : 'text-emerald-200'}>{action.severity}</Badge>
+                  <Badge className={action.severity === 'high' ? 'text-orange-200' : action.severity === 'medium' ? 'text-amber-200' : 'text-secondary'}>{action.severity}</Badge>
                 </div>
-                <p className="text-sm text-slate-300">{action.description}</p>
-                <p className="mt-2 text-xs text-slate-500">{action.timestamp}</p>
+                <p className="text-sm text-stone-300">{action.description}</p>
+                <p className="mt-2 text-xs text-stone-500">{action.timestamp}</p>
               </div>
             ))}
           </div>
@@ -122,30 +121,39 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
 
       {(config.panelType === 'crowd' || config.panelType === 'navigation' || config.panelType === 'security' || config.panelType === 'medical') && <InteractiveMap zones={zones} />}
 
+      <section className="border border-white/10 bg-[#121110] p-5">
+        <div className="mb-4">
+          <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-primary">GRAPH · ZONE LOAD</p>
+          <h3 className="mt-1 text-xl font-semibold text-white">Occupancy and queue pressure by zone</h3>
+          <p className="text-sm text-stone-400">Square bars — brick red at 85% and above, signal orange at 60% and above, amber below. Queue minutes in paper white.</p>
+        </div>
+        <ZoneLoadChart zones={zones} />
+      </section>
+
       <section className="grid gap-5 lg:grid-cols-[.95fr_1.05fr]">
         <Card className="p-5">
           <div className="mb-4">
             <h3 className="text-lg font-semibold text-white">Operational console</h3>
-            <p className="text-sm text-slate-400">Working form that triggers section-specific simulated AI behavior.</p>
+            <p className="text-sm text-stone-400">Working form that triggers section-specific simulated AI behavior.</p>
           </div>
           <form onSubmit={submitTool} className="space-y-4">
             <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={config.panelType === 'navigation' ? 'Search seat, washroom, restaurant or gate' : 'Describe the command or request'} />
             <div className="flex flex-wrap gap-2">
-              {config.quickActions.map((action) => <button type="button" key={action} onClick={() => setQuery(action)} className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300 transition hover:bg-white/10">{action}</button>)}
+              {config.quickActions.map((action) => <button type="button" key={action} onClick={() => setQuery(action)} className=" border border-white/10 bg-white/5 px-3 py-2 text-xs text-stone-300 transition hover:bg-white/10">{action}</button>)}
             </div>
             <div className="flex flex-wrap gap-3">
               <Button type="submit">Run AI workflow <ArrowRight className="ml-2 h-4 w-4" /></Button>
               <Button type="button" variant="secondary" onClick={() => setResult('Simulation reset. Standing by for the next operation.')}>Reset</Button>
             </div>
           </form>
-          <div className="mt-5 rounded-3xl border border-cyan-400/15 bg-cyan-400/10 p-4 text-sm text-cyan-100">{result}</div>
+          <div className="mt-5 border border-primary/15 bg-primary/10 p-4 text-sm text-primary">{result}</div>
           {config.panelType === 'settings' && (
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <ToggleCard title="High contrast mode" active={highContrast} onClick={() => setHighContrast(!highContrast)} icon={<Accessibility className="h-4 w-4" />} />
               <ToggleCard title="Notifications" active={notifications} onClick={() => setNotifications(!notifications)} icon={<Shield className="h-4 w-4" />} />
-              <div className="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-4">
-                <label className="mb-2 block text-sm text-slate-300">Language</label>
-                <select value={language} onChange={(event) => setLanguage(event.target.value)} className="h-11 w-full rounded-2xl border border-white/10 bg-slate-900/80 px-4 text-white outline-none">
+              <div className="sm:col-span-2 border border-white/10 bg-white/5 p-4">
+                <label className="mb-2 block text-sm text-stone-300">Language</label>
+                <select value={language} onChange={(event) => setLanguage(event.target.value)} className="h-11 w-full border border-white/10 bg-stone-900/80 px-4 text-white outline-none">
                   <option>English / Español</option>
                   <option>English / Français</option>
                   <option>English / العربية</option>
@@ -196,14 +204,14 @@ export function ModuleSections({ config }: { config: SectionConfig }) {
 }
 
 function FeatureCard({ title, value, icon }: { title: string; value: string; icon: React.ReactNode }) {
-  return <div className="rounded-3xl border border-white/10 bg-white/5 p-4"><div className="mb-2 flex items-center gap-2 text-cyan-200">{icon}<span className="text-sm">{title}</span></div><div className="text-xl font-semibold text-white">{value}</div></div>;
+  return <div className=" border border-white/10 bg-white/5 p-4"><div className="mb-2 flex items-center gap-2 text-primary">{icon}<span className="text-sm">{title}</span></div><div className="text-xl font-semibold text-white">{value}</div></div>;
 }
 
 function ToggleCard({ title, active, onClick, icon }: { title: string; active: boolean; onClick: () => void; icon: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="rounded-3xl border border-white/10 bg-white/5 p-4 text-left transition hover:bg-white/10">
-      <div className="mb-3 flex items-center justify-between"><div className="flex items-center gap-2 text-cyan-200">{icon}<span className="text-sm">{title}</span></div><Badge>{active ? 'On' : 'Off'}</Badge></div>
-      <p className="text-sm text-slate-400">Tap to toggle the preference instantly across the platform.</p>
+    <button type="button" onClick={onClick} className=" border border-white/10 bg-white/5 p-4 text-left transition hover:bg-white/10">
+      <div className="mb-3 flex items-center justify-between"><div className="flex items-center gap-2 text-primary">{icon}<span className="text-sm">{title}</span></div><Badge>{active ? 'On' : 'Off'}</Badge></div>
+      <p className="text-sm text-stone-400">Tap to toggle the preference instantly across the platform.</p>
     </button>
   );
 }
