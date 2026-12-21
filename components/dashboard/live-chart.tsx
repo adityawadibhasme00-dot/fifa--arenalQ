@@ -17,13 +17,13 @@ import { MapZone, TrendPoint } from '@/lib/types';
 
 /* Sharp graph system: straight segments (type="linear"), square points,
    square tooltips/legends, solid orange/amber series. No soft area fills. */
-const PRIMARY = '#ff4d00';
+const PRIMARY = '#C1272D';
 const SECONDARY = '#9A6B00';
 const GRID = '#E7DFCE';
 const AXIS = '#6B6459';
 const TOOLTIP_STYLE = {
   background: '#FFFFFF',
-  border: '1px solid #ff4d00',
+  border: '1px solid #C1272D',
   borderRadius: 0,
   color: '#141210',
   fontFamily: "'JetBrains Mono', monospace",
@@ -86,7 +86,7 @@ export function ComparisonChart({ data }: { data: TrendPoint[] }) {
 /** Occupancy + queue pressure per stadium zone. Square bars, radius 0. */
 export function ZoneLoadChart({ zones }: { zones: MapZone[] }) {
   const data = zones.map((z) => ({ name: z.label, occupancy: z.occupancy, queue: z.queue }));
-  const fillFor = (v: number) => (v >= 85 ? '#c1272d' : v >= 60 ? PRIMARY : SECONDARY);
+  const fillFor = (v: number) => (v >= 85 ? '#7F1D1D' : v >= 60 ? PRIMARY : '#EAAA00');
   return (
     <div className="h-64 w-full" role="img" aria-label={`Zone load graph: ${data.map((d) => `${d.name} ${d.occupancy}%`).join(', ')}`}>
       <ResponsiveContainer width="100%" height="100%">

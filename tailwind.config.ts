@@ -9,14 +9,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#F2EDE3',
+        background: '#F7F0EC',
         foreground: '#141210',
         card: '#FFFFFF',
         border: 'rgba(20,18,16,0.14)',
-        primary: '#ff4d00',
-        secondary: '#9A6B00',
+        primary: '#C1272D',
+        secondary: '#7F1D1D',
         accent: '#44403C',
-        danger: '#c1272d'
+        danger: '#FF4D00'
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui'],

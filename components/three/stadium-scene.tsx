@@ -20,7 +20,7 @@ function StadiumCore() {
   return (
     <group>
       <ambientLight intensity={1.4} />
-      <pointLight position={[5, 5, 5]} intensity={80} color="#FF7038" />
+      <pointLight position={[5, 5, 5]} intensity={80} color="#E5484D" />
       <pointLight position={[-4, 3, 2]} intensity={50} color="#EAAA00" />
       <Float speed={2.4} rotationIntensity={0.3} floatIntensity={1.2}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
@@ -33,14 +33,14 @@ function StadiumCore() {
         </mesh>
         <mesh ref={ring} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[4.6, 0.09, 24, 100]} />
-          <meshStandardMaterial color="#FF7038" emissive="#FF7038" emissiveIntensity={2.4} />
+          <meshStandardMaterial color="#E5484D" emissive="#E5484D" emissiveIntensity={2.4} />
         </mesh>
         <mesh ref={ball} position={[0, 1.5, 0]}>
           <sphereGeometry args={[0.34, 32, 32]} />
           <meshStandardMaterial color="white" emissive="#FFE4D1" emissiveIntensity={0.5} />
         </mesh>
       </Float>
-      <Sparkles count={100} scale={[10, 4, 10]} size={2.6} speed={0.6} color="#FF7038" />
+      <Sparkles count={100} scale={[10, 4, 10]} size={2.6} speed={0.6} color="#E5484D" />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.65} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.1} />
     </group>
   );
@@ -61,7 +61,7 @@ function FrameTicker() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <span ref={ref} id="scene-frame-counter" className="absolute bottom-3 left-3 border border-white/15 bg-black/60 px-2 py-1 font-mono text-[11px] tracking-[0.2em] text-[#FF8A5C]">
+    <span ref={ref} id="scene-frame-counter" className="absolute bottom-3 left-3 border border-white/15 bg-black/60 px-2 py-1 font-mono text-[11px] tracking-[0.2em] text-[#FFA49A]">
       FRAME 0000
     </span>
   );
